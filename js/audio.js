@@ -104,9 +104,10 @@ export function createPlayer(instrument = createPianoInstrument()) {
    * 音を順番に鳴らす。
    * @param {{ notes: number[], duration?: number, gap?: number }[]} steps
    *   notes: 同時に鳴らすMIDIノート番号、duration: 長さ(秒)、gap: 次までの間(秒)
+   * @param {{ onStart?: () => void }} options onStart: 準備が終わり、鳴り始めるとき
    * @returns {Promise<boolean>} 最後まで鳴ればtrue、途中で止まればfalse
    */
-  async function playSequence(steps) {
+  async function playSequence(steps, { onStart } = {}) {
     stop();
     let finish;
     const finished = new Promise((resolve) => { finish = resolve; });
@@ -136,6 +137,7 @@ export function createPlayer(instrument = createPianoInstrument()) {
       current = null;
       finish(true);
     }, (time - context.currentTime) * 1000);
+    onStart?.();
     return finished;
   }
 

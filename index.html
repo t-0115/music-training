@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="音感と音楽理論を学ぶブラウザゲーム">
+  <title>音感トレーニング</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section id="top">
+      <h1>音感トレーニング</h1>
+      <form id="note-form" autocomplete="off">
+        <h2>音当て</h2>
+        <p>鳴った音を鍵盤で答えます。音が出るので、音量に注意してください。</p>
+
+        <fieldset>
+          <legend>種類</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="ear" value="absolute"><span>絶対音感<small>基準の音なし</small></span></label>
+            <label class="choice"><input type="radio" name="ear" value="relative"><span>相対音感<small>基準のドと比べる</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>出題範囲</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="notes" value="7"><span>白鍵のみ<small>7音</small></span></label>
+            <label class="choice"><input type="radio" name="notes" value="12"><span>黒鍵を含む<small>12音</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>モード</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="mode" value="normal"><span>通常<small>10問</small></span></label>
+            <label class="choice"><input type="radio" name="mode" value="endless"><span>エンドレス<small>間違えたら終了</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>音名表示</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="notation" value="doremi"><span>ドレミ</span></label>
+            <label class="choice"><input type="radio" name="notation" value="cde"><span>CDE</span></label>
+          </div>
+        </fieldset>
+
+        <p id="record" aria-live="polite"></p>
+        <button type="submit" class="primary start">始める</button>
+      </form>
+    </section>
+    <section id="game" hidden></section>
+
+    <footer class="credit">
+      ピアノ音源:
+      <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a>
+      (Alexander Holm、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)を加工して使用
+    </footer>
+  </main>
+  <noscript>このゲームで遊ぶには、JavaScriptを有効にしてください。</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -10,10 +10,11 @@ const MARKS = { base: '基準音', correct: '正解', wrong: '不正解' };
  *   low, high: 両端のMIDIノート番号(どちらも白鍵)
  *   mode: 'single'(1音だけ選択) / 'multiple'(押すたびに選択と解除)
  *   notation: 'doremi' / 'cde'
+ *   usable: 押せる鍵盤のMIDIノート番号の配列。省略するとすべて押せる
  *   onPress(midi, selected): 鍵盤が押されたとき。selectedは選択中の音の配列
  */
 export function createKeyboard(container, {
-  low = 60, high = 71, mode = 'single', notation = 'doremi', onPress = () => {},
+  low = 60, high = 71, mode = 'single', notation = 'doremi', usable, onPress = () => {},
 } = {}) {
   if (isBlackKey(low) || isBlackKey(high)) throw new Error('鍵盤の両端は白鍵にしてください');
 
@@ -22,6 +23,8 @@ export function createKeyboard(container, {
   const keys = new Map(); // midi → ボタン
   const midis = Array.from({ length: high - low + 1 }, (_, i) => low + i);
   const whiteCount = midis.filter((midi) => !isBlackKey(midi)).length;
+
+  const isUsable = (midi) => !usable || usable.includes(midi);
 
   const root = document.createElement('div');
   root.className = 'keyboard';
@@ -34,6 +37,10 @@ export function createKeyboard(container, {
     const key = document.createElement('button');
     key.type = 'button';
     key.className = isBlackKey(midi) ? 'key key-black' : 'key key-white';
+    if (!isUsable(midi)) {
+      key.classList.add('is-unused');
+      key.disabled = true;
+    }
     key.style.setProperty('--position', whitesBefore);
     if (!isBlackKey(midi)) whitesBefore += 1;
     key.addEventListener('click', () => press(midi));
@@ -92,7 +99,7 @@ export function createKeyboard(container, {
       render();
     },
     setEnabled(enabled) {
-      for (const key of keys.values()) key.disabled = !enabled;
+      for (const [midi, key] of keys) key.disabled = !enabled || !isUsable(midi);
     },
     /** 印を付ける。kindは 'base'(基準音) / 'correct'(正解) / 'wrong'(不正解) */
     mark(midi, kind) {
