@@ -1,0 +1,10 @@
+Salamander Grand Piano V3 (Yamaha C5)
+作者: Alexander Holm
+配布元: https://github.com/sfzinstruments/SalamanderGrandPiano
+ライセンス: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+元の録音からの変更点:
+- 強さ13番の8音だけを使い、音ごとに左右のうち大きく録れている側を選んでモノラルにし、3秒に短縮
+- 音の高さのわずかなずれと、音量を調整
+- 44.1kHz、16ビットのWAVに変換し、ファイル名をMIDIノート番号に変更

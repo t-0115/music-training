@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>土台の動作確認</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>土台の動作確認</h1>
+    <p>開発用のページです。確認のため、ここでは鍵盤を押すと音が鳴ります。</p>
+
+    <h2>鍵盤</h2>
+    <div class="controls">
+      <button type="button" id="notation">CDE表示にする</button>
+      <button type="button" id="mode">複数選択にする</button>
+      <button type="button" id="clear">選択と印を消す</button>
+    </div>
+    <div id="keyboard"></div>
+    <p class="result" id="selection" aria-live="polite">鍵盤を押してください</p>
+
+    <h2>音の再生</h2>
+    <div class="controls">
+      <button type="button" id="scale">ドからシまで鳴らす</button>
+      <button type="button" id="stop">止める</button>
+    </div>
+
+    <h2>印の表示</h2>
+    <div class="controls">
+      <button type="button" id="marks">基準音(ド)・正解(ミ)・不正解(ファ)を付ける</button>
+    </div>
+
+    <h2>コード</h2>
+    <div class="controls">
+      <select id="root" aria-label="ルート音"></select>
+      <select id="type" aria-label="コードの種類"></select>
+      <button type="button" id="chord">コードを鳴らす</button>
+    </div>
+    <p class="result" id="chord-result" aria-live="polite"></p>
+    <p class="result" id="error" role="alert"></p>
+
+    <footer class="credit">
+      ピアノ音源:
+      <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a>
+      (Alexander Holm、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)を加工して使用
+    </footer>
+  </main>
+  <script type="module" src="js/check.js"></script>
+</body>
+</html>

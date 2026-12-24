@@ -4,7 +4,8 @@
 # 技術
 - HTML / CSS / JavaScript(ES Modules)のみ。フレームワーク、ビルド、外部ライブラリは使わない
 - GitHub Pagesでmainブランチから直接公開。パスはすべて相対パス
-- 音はWeb Audio APIで合成。後でピアノ音源に差し替えられるよう分離する
+- 音は録音したピアノ音源(audio/piano)をWeb Audio APIで再生。別の音源に差し替えられるよう分離する
+- 音源の作者名とライセンス(Salamander Grand Piano、Alexander Holm、CC BY 3.0、加工あり)を、公開する画面とREADMEに必ず表示する
 - 記録と設定はlocalStorageに保存
 - スマホとPCの両方に対応。UIは日本語
 
@@ -64,3 +65,4 @@
 - [x] Gitの管理を開始し、GitHubをリモートに設定
 - [x] READMEを作成し、mainブランチにプッシュ
 - [x] 仕様をCLAUDE.mdに保存
+- [x] 土台を実装: 音楽理論(js/theory.js)、音の再生(js/audio.js、録音したピアノ音源)、鍵盤(js/keyboard.js)。確認用ページはcheck.html、簡易サーバーは`node tools/server.mjs`、テストは`node --test tests/theory.test.js`
