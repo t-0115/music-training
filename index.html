@@ -11,18 +11,29 @@
   <main>
     <section id="top">
       <h1>音感トレーニング</h1>
-      <form id="note-form" autocomplete="off">
-        <h2>音当て</h2>
-        <p>鳴った音を鍵盤で答えます。音が出るので、音量に注意してください。</p>
-
+      <form id="settings-form" autocomplete="off">
         <fieldset>
+          <legend>ゲーム</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="game" value="note"><span>音当て<small>音を聞いて答える</small></span></label>
+            <label class="choice"><input type="radio" name="game" value="chord"><span>コード当て<small>構成音を答える</small></span></label>
+          </div>
+        </fieldset>
+        <p data-game="note">鳴った音を鍵盤で答えます。音が出るので、音量に注意してください。</p>
+        <p data-game="chord">コード名を見て、構成音(コードに含まれる音)を鍵盤ですべて選びます。回答後に音が出ます。</p>
+
+        <fieldset data-game="chord">
+          <legend>コードの種類(いくつでも)</legend>
+          <div class="choices choices-types" id="chord-types"></div>
+        </fieldset>
+        <fieldset data-game="note">
           <legend>種類</legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="ear" value="absolute"><span>絶対音感<small>基準の音なし</small></span></label>
             <label class="choice"><input type="radio" name="ear" value="relative"><span>相対音感<small>基準のドと比べる</small></span></label>
           </div>
         </fieldset>
-        <fieldset>
+        <fieldset data-game="note">
           <legend>出題範囲</legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="notes" value="7"><span>白鍵のみ<small>7音</small></span></label>

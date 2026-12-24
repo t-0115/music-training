@@ -43,6 +43,7 @@
 # ゲーム2: コード当て
 - モードA: コード名を見て、構成音を鍵盤で回答
   - 音は回答後だけ鳴らす(回答前の聞き直しはなし)
+  - 正解したら自動で次の問題へ進む(通常は1.8秒後、エンドレスは1.2秒後)。正解後に聞き直したときと、不正解のときはボタンで進む
 - モードB: コードを聞いて、鍵盤またはコード名で回答。「ルート音を教える」をオン/オフできる
 - 種類: メジャー、マイナー、7、maj7、m7、dim、aug、sus4。出題する種類を選べる
 - 出題は基本形のみ。ルートはC4〜B4で、上の音はB4を超えてよい
@@ -67,3 +68,4 @@
 - [x] 仕様をCLAUDE.mdに保存
 - [x] 土台を実装: 音楽理論(js/theory.js)、音の再生(js/audio.js、録音したピアノ音源)、鍵盤(js/keyboard.js)。確認用ページはcheck.html、簡易サーバーは`node tools/server.mjs`、テストは`node --test tests/theory.test.js`
 - [x] ゲーム1「音当て」を実装: トップ画面(index.html、js/main.js)、出題と判定(js/note-quiz.js)、ゲーム画面(js/note-game.js)、2つのモード(js/session.js)、記録と設定(js/storage.js)、音の範囲(js/config.js)。テストは`node --test`
+- [x] ゲーム2「コード当て」のモードAを実装: 出題と判定(js/chord-quiz.js)、画面(js/chord-game.js)。ゲーム1と共通の画面はjs/game-screen.jsにまとめた。モードBは未実装

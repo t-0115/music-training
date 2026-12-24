@@ -67,6 +67,8 @@ fieldset { margin: 0 0 14px; padding: 0; border: 0; }
 legend { padding: 0; margin-bottom: 4px; font-weight: bold; }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choices-types { grid-template-columns: repeat(4, 1fr); }
+.choices-types .choice span { padding: 6px 2px; font-size: 0.85rem; }
 .choice { position: relative; cursor: pointer; }
 .choice input { position: absolute; opacity: 0; }
 
@@ -89,6 +91,8 @@ legend { padding: 0; margin-bottom: 4px; font-weight: bold; }
 .choice input:checked + span { border-color: var(--accent); background: #e6eefa; font-weight: bold; }
 .choice input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+.start:disabled { opacity: 0.45; cursor: default; }
+
 .start {
   width: 100%;
   min-height: 52px;
@@ -107,6 +111,9 @@ legend { padding: 0; margin-bottom: 4px; font-weight: bold; }
 .status { min-height: 3.2em; margin: 8px 0; font-size: 1.1rem; font-weight: bold; }
 .status.is-correct { color: #176b3a; }
 .status.is-wrong { color: #a92f29; }
+.prompt { margin: 8px 0 0; font-size: 2.6rem; font-weight: bold; line-height: 1.3; text-align: center; }
+.error { margin: 0 0 8px; color: #a92f29; }
+.error:empty { display: none; }
 .legend { margin: 0 0 12px; font-size: 0.9rem; }
 .result-score { margin: 16px 0 0; font-size: 1.8rem; font-weight: bold; }
 .result-best { margin: 0 0 20px; }
